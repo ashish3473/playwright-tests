@@ -5,15 +5,25 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "esModuleInterop": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"],
+    "paths": {
+      "@pages/*": ["./pages/*"],
+      "@components/*": ["./components/*"],
+      "@fixtures": ["./fixtures/index.ts"],
+      "@utils/*": ["./utils/*"],
+      "@test-data/*": ["./test-data/*"]
+    }
   },
   "include": [
     "playwright.config.ts",
-    "tests/**/*.ts",
-    "utils/**/*.ts"
+    "pages",
+    "components",
+    "fixtures",
+    "tests",
+    "utils",
+    "test-data"
   ]
 }

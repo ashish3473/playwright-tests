@@ -1,15 +1,16 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from "../../fixtures";
 
-test('has title', async ({ page }) => {
-  await page.goto('/');
+test.describe("Home page", () => {
+  test("has title", async ({ homePage }) => {
+    await homePage.goto();
+    await expect(homePage.page).toHaveTitle(/Playwright/);
+  });
 
-  await expect(page).toHaveTitle(/Playwright/);
-});
-
-test('get started link', async ({ page }) => {
-  await page.goto('/');
-
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  test("get started link opens Installation", async ({ homePage }) => {
+    await homePage.goto();
+    await homePage.clickGetStarted();
+    await expect(
+      homePage.page.getByRole("heading", { name: "Installation" }),
+    ).toBeVisible();
+  });
 });

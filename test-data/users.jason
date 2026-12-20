@@ -1,0 +1,4 @@
+{
+  "standard": { "displayName": "Standard User", "role": "user" },
+  "admin":    { "displayName": "Admin User", "role": "admin" }
+}
